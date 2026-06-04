@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aero Shoes — Re-engineered for Everyday Comfort</title>
+    <!-- Google Fonts for Editorial Headings (Cormorant Garamond) and Ultra-Clean Body (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v3 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+              display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            },
+            colors: {
+              brand: {
+                50: '#fdfcfb', // Warm eggshell bg
+                100: '#f5efe6', // Muted sand / beige light
+                200: '#eadecd', // Muted sand border
+                500: '#c5a489', // Premium Accent warm tan (var(--accent))
+                600: '#a3846b',
+                700: '#806450',
+                950: '#1a1a1a', // Deep dark ink (var(--ink))
+              },
+              slate: {
+                50: '#fdfcfb', // Background is eggshell (var(--bg))
+                100: '#f3f2f0', // Editorial sidebar / subtle divider background
+                200: 'rgba(26,26,26,0.15)', // var(--line)
+                300: 'rgba(26,26,26,0.25)',
+                400: 'rgba(26,26,26,0.4)',
+                500: 'rgba(26,26,26,0.6)',
+                600: 'rgba(26,26,26,0.75)',
+                705: 'rgba(26,26,26,0.15)',
+                800: '#2c2c2c',
+                900: '#1a1a1a', // Absolute ink
+                950: '#121212',
+              }
+            },
+            boxShadow: {
+              'premium': 'none', // Editorial has flat surfaces and thin border lines
+              'premium-hover': 'none',
+              'glow': 'none',
+            },
+            borderRadius: {
+              'extreme': '0px', // Perfectly sharp editorial corners
+              'xl': '0px',
+              '2xl': '0px',
+              '3xl': '0px',
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Style tweaks -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .gradient-bg {
+        background-color: #fdfcfb;
+      }
+      /* Custom shadow and ring effects */
+      .focus-outline:focus-visible {
+        outline: 1px solid #1a1a1a;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-[#1a1a1a] bg-[#fdfcfb] antialiased overflow-x-hidden min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-950 text-white py-2.5 px-4 text-center text-[10px] font-semibold tracking-widest uppercase border-b border-brand-950/20">
+      <span>Get Free Worldwide Ground Shipping & 30-Day Hassle-Free Wear Trial on All Orders</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-[#fdfcfb]/90 backdrop-blur-md border-b border-slate-200 transition-all duration-300">
+      <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="h-10 w-10 bg-brand-500 flex items-center justify-center text-[#1a1a1a] border border-[#1a1a1a]/10 group-hover:scale-105 transition-transform">
+            <i data-lucide="footprints" class="w-5 h-5"></i>
+          </div>
+          <span class="font-display font-bold text-2xl tracking-[0.1em] text-[#1a1a1a] uppercase">AERO</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8 text-[11px] font-bold text-slate-600 uppercase tracking-widest">
+          <a href="#technology" class="hover:text-brand-500 transition-colors">Technology</a>
+          <a href="#benefits" class="hover:text-brand-500 transition-colors">Benefits</a>
+          <a href="#how-it-works" class="hover:text-brand-500 transition-colors">How It Works</a>
+          <a href="#reviews" class="hover:text-brand-500 transition-colors">Reviews</a>
+          <a href="#pricing" class="hover:text-brand-500 transition-colors">Pricing</a>
+          <a href="#faq" class="hover:text-brand-500 transition-colors">FAQ</a>
+        </div>
+
+        <!-- Right Header Elements -->
+        <div class="flex items-center gap-4">
+          <!-- Desktop CTA -->
+          <a id="nav-cta" href="#pricing" class="hidden md:inline-flex items-center justify-center border border-[#1a1a1a] bg-transparent hover:bg-[#1a1a1a] text-[#1a1a1a] hover:text-white text-[10px] font-bold tracking-widest uppercase h-10 px-5 rounded-none transition-all duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-1 focus:ring-brand-500">
+            <span data-slot="nav-cta">Shop AeroStride</span>
+          </a>
+          
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-700 hover:text-brand-500 focus:outline-none rounded-none" aria-label="Toggle navigation menu">
+            <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-[#fdfcfb] border-b border-slate-200 px-6 py-6 space-y-4 shadow-lg absolute w-full left-0 transition-all duration-300 ease-in-out">
+        <a href="#technology" class="block text-xs uppercase tracking-widest font-semibold text-[#1a1a1a] hover:text-brand-500 py-1 callback-link">Technology</a>
+        <a href="#benefits" class="block text-xs uppercase tracking-widest font-semibold text-[#1a1a1a] hover:text-brand-500 py-1 callback-link">Benefits</a>
+        <a href="#how-it-works" class="block text-xs uppercase tracking-widest font-semibold text-[#1a1a1a] hover:text-brand-500 py-1 callback-link">How It Works</a>
+        <a href="#reviews" class="block text-xs uppercase tracking-widest font-semibold text-[#1a1a1a] hover:text-brand-500 py-1 callback-link">Reviews</a>
+        <a href="#pricing" class="block text-xs uppercase tracking-widest font-semibold text-[#1a1a1a] hover:text-brand-500 py-1 callback-link">Pricing</a>
+        <a href="#faq" class="block text-xs uppercase tracking-widest font-semibold text-[#1a1a1a] hover:text-brand-500 py-1 callback-link">FAQ</a>
+        <div class="pt-4 border-t border-slate-200">
+          <a href="#pricing" class="inline-flex w-full items-center justify-center bg-[#1a1a1a] text-white hover:bg-brand-500 text-[10px] uppercase tracking-widest font-bold h-12 px-6 rounded-none transition-all callback-slot">
+            <span data-slot="nav-cta">Shop AeroStride</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-16 pb-24 md:pt-24 md:pb-32 overflow-hidden border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-8 text-center lg:text-left flex flex-col items-center lg:items-start">
+          <div class="inline-flex items-center gap-2 border-b border-brand-500/30 pb-1 text-brand-500 text-[11px] font-bold tracking-[0.2em] uppercase">
+            <span class="flex h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+            <span data-slot="hero-eyebrow">RE-ENGINEERING COMFORT FOR YOUR EVERY DAY</span>
+          </div>
+
+          <h1 class="font-display font-light text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#1a1a1a] leading-[1.05] max-w-xl">
+            <span data-slot="headline">The Most Comfortable Shoe Ever Crafted.</span>
+          </h1>
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-lg font-normal font-sans italic opacity-90">
+            <span data-slot="subheadline">Designed with bio-density sugarcane foam and resilient 3D elastic mesh, AeroStride matches your foot's natural bio-mechanics to give you cloud-like comfort with zero compromises.</span>
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <a id="cta-primary" href="#pricing" class="inline-flex items-center justify-center bg-[#1a1a1a] text-white hover:bg-brand-500 text-xs font-bold uppercase tracking-widest h-14 px-8 rounded-none border border-[#1a1a1a] transition-all duration-300">
+              <span data-slot="cta-primary">Claim Your Pair — $120</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+            </a>
+            <a id="cta-secondary" href="#technology" class="inline-flex items-center justify-center bg-transparent text-[#1a1a1a] hover:bg-slate-100 border border-slate-200 text-xs font-bold uppercase tracking-widest h-14 px-8 rounded-none transition-all duration-300">
+              <span data-slot="cta-secondary">Explore the Science</span>
+            </a>
+          </div>
+
+          <!-- Social Proof Rating -->
+          <div class="pt-6 border-t border-slate-200 w-full flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+            <div class="flex text-brand-500 gap-1 opacity-80">
+              <i data-lucide="star" class="w-4.5 h-4.5 fill-current"></i>
+              <i data-lucide="star" class="w-4.5 h-4.5 fill-current"></i>
+              <i data-lucide="star" class="w-4.5 h-4.5 fill-current"></i>
+              <i data-lucide="star" class="w-4.5 h-4.5 fill-current"></i>
+              <i data-lucide="star" class="w-4.5 h-4.5 fill-current"></i>
+            </div>
+            <div class="text-xs font-semibold text-slate-700 text-center sm:text-left">
+              <span class="text-sm font-extrabold text-[#1a1a1a] block sm:inline mr-1" data-slot="social-proof-number">4.96 / 5.0 Rating</span>
+              <span class="text-slate-500 block sm:inline" data-slot="social-proof-label">from 18,500+ verified active walkers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Showcase Frame (Interactive Hotspot Image Container) -->
+        <div class="lg:col-span-6 relative w-full flex justify-center">
+          <div class="relative max-w-md md:max-w-lg w-full aspect-square bg-[#f0efed] rounded-none p-6 border border-slate-200 shadow-none flex items-center justify-center group overflow-hidden">
+            
+            <!-- Abstract background shape rings -->
+            <div class="absolute inset-0 bg-white/20 rounded-none scale-[0.85] border border-white/40 pointer-events-none animate-pulse"></div>
+            <div class="absolute h-96 w-96 rounded-full bg-brand-500/5 blur-3xl pointer-events-none"></div>
+
+            <!-- Main shoe product shot -->
+            <img 
+              id="showcase-img"
+              src="/src/assets/images/hero_shoe_1780511854180.png" 
+              alt="Premium AeroStride Footwear Shot" 
+              class="w-4/5 h-4/5 object-contain select-none transition-all duration-500 transform hover:scale-105 rotate-1 hover:-rotate-1 z-10"
+              referrerPolicy="no-referrer"
+            />
+
+            <!-- Decorative Badges -->
+            <div class="absolute top-6 left-6 bg-[#fdfcfb] border border-slate-200 px-3.5 py-1.5 rounded-none text-[9px] font-bold tracking-widest text-[#1a1a1a] z-20 flex items-center gap-1.5 uppercase">
+              <i class="w-3.5 h-3.5 text-brand-500 fill-brand-100" data-lucide="sparkles"></i>
+              <span>New Mint-Ed. Release</span>
+            </div>
+
+            <!-- Interative Hotspots on Hero Shoe (Visible on hover) -->
+            <div class="absolute inset-0 z-20 hidden md:block pointer-events-none group-hover:pointer-events-auto">
+              <!-- Hotspot 1: Knit Upper -->
+              <div class="absolute top-1/4 left-[35%] group/hotspot pointer-events-auto cursor-pointer">
+                <span class="absolute inline-flex h-4 w-4 rounded-full bg-brand-500 opacity-75 animate-ping"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-[#1a1a1a] border border-white flex items-center justify-center text-[9px] text-white font-black">+</span>
+                <div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-48 bg-[#1a1a1a] text-white text-[11px] p-3 rounded-none shadow-none border border-slate-800 opacity-0 group-hover/hotspot:opacity-100 transition-opacity duration-350 pointer-events-none z-30 font-medium">
+                  <span class="font-bold text-brand-500 block mb-1">FlexiKnit UPPER</span>
+                  Breathable, natural stretch mesh crafted from ocean discarded plastic fibers.
+                </div>
+              </div>
+
+              <!-- Hotspot 2: Comfort Heel Counter -->
+              <div class="absolute top-[48%] left-[78%] group/hotspot pointer-events-auto cursor-pointer">
+                <span class="absolute inline-flex h-4 w-4 rounded-full bg-brand-500 opacity-75 animate-ping"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-[#1a1a1a] border border-white flex items-center justify-center text-[9px] text-white font-black">+</span>
+                <div class="absolute top-full right-0 mt-2 w-48 bg-[#1a1a1a] text-white text-[11px] p-3 rounded-none shadow-none border border-slate-800 opacity-0 group-hover/hotspot:opacity-100 transition-opacity duration-350 pointer-events-none z-30 font-medium">
+                  <span class="font-bold text-brand-500 block mb-1">Anatomical Heel lock</span>
+                  Zero-slip padding molds around your Achilles tendon to prevent blisters.
+                </div>
+              </div>
+
+              <!-- Hotspot 3: Foam Sole Cushioning -->
+              <div class="absolute bottom-1/4 left-[45%] group/hotspot pointer-events-auto cursor-pointer">
+                <span class="absolute inline-flex h-4 w-4 rounded-full bg-brand-500 opacity-75 animate-ping"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-[#1a1a1a] border border-white flex items-center justify-center text-[9px] text-white font-black">+</span>
+                <div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-48 bg-[#1a1a1a] text-white text-[11px] p-3 rounded-none shadow-none border border-slate-800 opacity-0 group-hover/hotspot:opacity-100 transition-opacity duration-350 pointer-events-none z-30 font-medium">
+                  <span class="font-bold text-brand-500 block mb-1">SweetFoam MIDSOLE</span>
+                  Sustainably farmed sugarcane base delivers 35% higher shock dispersion.
+                </div>
+              </div>
+            </div>
+
+            <!-- Static Overlay hint -->
+            <div class="absolute bottom-4 inset-x-0 text-center pointer-events-none text-[10px] font-bold uppercase tracking-widest text-slate-500 z-20 flex justify-center items-center gap-1.5 opacity-60">
+              <i class="w-3.5 h-3.5" data-lucide="hand"></i>
+              Hover over shoe to inspect details
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Stats Section Banner -->
+    <section class="bg-white border-y border-slate-200 py-12">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 divide-y md:divide-y-0 md:divide-x divide-slate-200 text-center">
+        <!-- Stat Item 1 -->
+        <div class="pt-6 md:pt-0 pb-6 md:pb-0 font-display flex flex-col items-center">
+          <div class="h-10 w-10 bg-transparent border border-slate-200 rounded-none flex items-center justify-center text-[#1a1a1a] mb-4">
+            <i data-lucide="feather" class="w-4 h-4"></i>
+          </div>
+          <span class="text-4xl font-light text-[#1a1a1a]" data-slot="stat-1-number">9.4 Ounces</span>
+          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1.5" data-slot="stat-1-label">Featherlight Design</span>
+        </div>
+        <!-- Stat Item 2 -->
+        <div class="pt-6 md:pt-0 pb-6 md:pb-0 font-display flex flex-col items-center">
+          <div class="h-10 w-10 bg-transparent border border-slate-200 rounded-none flex items-center justify-center text-[#1a1a1a] mb-4">
+            <i data-lucide="recycle" class="w-4 h-4"></i>
+          </div>
+          <span class="text-4xl font-light text-[#1a1a1a]" data-slot="stat-2-number">100% Eco-Material</span>
+          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1.5" data-slot="stat-2-label">Sugarcane & Ocean Fibers</span>
+        </div>
+        <!-- Stat Item 3 -->
+        <div class="pt-6 md:pt-0 font-display flex flex-col items-center">
+          <div class="h-10 w-10 bg-transparent border border-slate-200 rounded-none flex items-center justify-center text-[#1a1a1a] mb-4">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+          </div>
+          <span class="text-4xl font-light text-[#1a1a1a]" data-slot="stat-3-number">30-Day Warranty</span>
+          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1.5" data-slot="stat-3-label">Risk-Free Trials</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Showcase Colorways Customizer -->
+    <section id="technology" class="py-24 max-w-7xl mx-auto px-6 border-b border-slate-200">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16 flex flex-col items-center">
+        <div class="border-b border-brand-500/30 pb-1 text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase">COLOR SPECTRUMS</div>
+        <h2 class="font-display font-light text-3xl sm:text-4xl tracking-tight text-[#1a1a1a]">Choose Your Daily Vibe</h2>
+        <p class="text-slate-500 text-sm font-normal italic">Select from our signature organic color palettes designed to style beautifully from your commute to your casual dinners.</p>
+      </div>
+
+      <!-- Interactive Gallery Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#fdfcfb] border border-slate-200 p-8 rounded-none shadow-none">
+        
+        <!-- Interactive Big Preview image -->
+        <div class="lg:col-span-7 flex justify-center relative p-6 bg-[#f0efed] rounded-none border border-slate-200 min-h-[300px] md:min-h-[420px] items-center">
+          <div class="absolute top-4 right-4 bg-[#1a1a1a] text-white text-[9px] uppercase tracking-widest font-semibold px-3 py-1.5 rounded-none z-10" id="color-badge">
+            Mint Obsidian (Featured)
+          </div>
+          <img 
+            id="gallery-main-img"
+            src="/src/assets/images/hero_shoe_1780511854180.png" 
+            alt="Color Showcase Shoe Preview" 
+            class="max-h-[360px] object-contain transform hover:scale-105 transition-transform duration-300 pointer-events-none select-none"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+
+        <!-- Customizers Options List -->
+        <div class="lg:col-span-5 space-y-6">
+          <h3 class="font-display font-light text-3xl text-[#1a1a1a]">Custom Colorways</h3>
+          <p class="text-slate-500 text-sm">Every colorway utilizes natural pigment extraction methods to reduce chemical dye wastes by 94%.</p>
+          
+          <div id="colorways-container" class="space-y-3">
+            <!-- Option 1: Standard White (Original Mint generated) -->
+            <button 
+              onclick="selectColorway('white', '/src/assets/images/hero_shoe_1780511854180.png', 'Mint Obsidian (Featured)')"
+              class="w-full text-left p-4 rounded-none border-2 border-brand-500 bg-brand-100 flex items-center gap-4 transition-all focus:outline-none"
+              id="btn-white"
+            >
+              <span class="h-6 w-6 rounded-full bg-[#f4f7f5] border border-[#1a1a1a]/20 flex-shrink-0"></span>
+              <div class="flex-grow">
+                <span class="block font-bold text-[#1a1a1a] text-sm">Mint Obsidian</span>
+                <span class="block text-xs text-slate-500">Soft linen mesh with premium subtle mint detailing.</span>
+              </div>
+              <i data-lucide="check" class="w-4 h-4 text-brand-700"></i>
+            </button>
+
+            <!-- Option 2: Charcoal Dark -->
+            <button 
+              onclick="selectColorway('charcoal', '/src/assets/images/obsidian_carbon_1780512559445.png', 'Obsidian Carbon')"
+              class="w-full text-left p-4 rounded-none border border-slate-200 bg-white flex items-center gap-4 transition-all hover:bg-slate-50 focus:outline-none"
+              id="btn-charcoal"
+            >
+              <span class="h-6 w-6 rounded-full bg-slate-800 border border-[#1a1a1a]/20 flex-shrink-0"></span>
+              <div class="flex-grow class-item-text">
+                <span class="block font-bold text-slate-700 text-sm">Obsidian Carbon</span>
+                <span class="block text-xs text-slate-500">Understated and bold black slate weave. Stain resistant.</span>
+              </div>
+              <i data-lucide="check" class="w-4 h-4 text-brand-700 hidden"></i>
+            </button>
+
+            <!-- Option 3: Dune Beige -->
+            <button 
+              onclick="selectColorway('beige', '/src/assets/images/desert_dune_1780512574348.png', 'Desert Dune')"
+              class="w-full text-left p-4 rounded-none border border-slate-200 bg-white flex items-center gap-4 transition-all hover:bg-slate-50 focus:outline-none"
+              id="btn-beige"
+            >
+              <span class="h-6 w-6 rounded-full bg-[#e8decf] border border-[#1a1a1a]/20 flex-shrink-0"></span>
+              <div class="flex-grow">
+                <span class="block font-bold text-slate-700 text-sm">Desert Dune</span>
+                <span class="block text-xs text-slate-500">Perfect organic neutral tone matching linen looks.</span>
+              </div>
+              <i data-lucide="check" class="w-4 h-4 text-brand-700 hidden"></i>
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-xl font-light text-[#1a1a1a] font-display">$120.00 <span class="text-xs text-slate-500 font-sans font-normal ml-1">per shoe pair</span></span>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#1a1a1a] border border-[#1a1a1a]/15 bg-transparent px-3 py-1 items-center gap-1 inline-flex">
+              <i class="w-3 nav-cta text-brand-500" data-lucide="shield-check"></i>
+              Warranty Included
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section (Bento layout + Macro generated cushion visual) -->
+    <section id="benefits" class="py-24 bg-[#f3f2f0] border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-6 space-y-16">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto space-y-4 flex flex-col items-center">
+          <div class="border-b border-brand-500/30 pb-1 text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase">Uncompromising Standards</div>
+          <h2 class="font-display font-light text-3xl sm:text-4xl tracking-tight text-[#1a1a1a]">Designed to Heal Your Stride</h2>
+          <p class="text-slate-500 text-sm font-normal italic">Traditional shoes compress your arch, restrict ventilation, and cause joints to absorb unnecessary concrete pressure. AeroStride fixes everything.</p>
+        </div>
+
+        <!-- Benefits Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+          
+          <!-- Benefit Box 1: Sugarcane Foam Cushioning -->
+          <div class="lg:col-span-8 bg-white border border-slate-200 p-8 rounded-none shadow-none hover:border-[#1a1a1a]/40 transition-all duration-300 flex flex-col md:flex-row gap-8 items-center">
+            <div class="space-y-4 flex-grow max-w-md">
+              <div class="h-10 w-10 bg-transparent border border-slate-200 rounded-none flex items-center justify-center text-[#1a1a1a]">
+                <i data-lucide="wind" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-display font-light text-2xl text-[#1a1a1a]" id="benefit-1-title" data-slot="benefit-1-title">Eco-Smart Cloud Foam Midsole</h3>
+              <p class="text-slate-500 text-xs md:text-sm leading-relaxed" id="benefit-1-desc" data-slot="benefit-1-desc">Our organic sugarcane-derived SweetFoam foam compound absorbs up to 40% more force than synthetic rubber, releasing customized rebound kinetic energy with every stride.</p>
+            </div>
+            <!-- Macro Shot of cushion generated via AI -->
+            <div class="w-44 h-44 rounded-none bg-slate-50 flex-shrink-0 overflow-hidden border border-slate-200 relative">
+              <img 
+                src="/src/assets/images/sole_cushion_1780511871532.png" 
+                alt="Sugarcane micro sole zoom" 
+                class="w-full h-full object-cover select-none scale-100 hover:scale-105 transition-transform duration-300"
+                referrerPolicy="no-referrer"
+              />
+              <span class="absolute bottom-1.5 right-1.5 bg-black/85 text-[8px] tracking-widest uppercase font-bold text-white px-1.5 py-0.5 rounded-none">
+                Cushion Macro
+              </span>
+            </div>
+          </div>
+
+          <!-- Benefit Box 2: 3D-Knit Flyweight mesh -->
+          <div class="lg:col-span-4 bg-white border border-slate-200 p-8 rounded-none shadow-none hover:border-[#1a1a1a]/40 transition-all duration-300 space-y-4 flex flex-col justify-between">
+            <div class="h-10 w-10 bg-transparent border border-slate-200 rounded-none flex items-center justify-center text-[#1a1a1a] mb-2">
+              <i data-lucide="trees" class="w-4 h-4"></i>
+            </div>
+            <div class="space-y-4">
+              <h3 class="font-display font-light text-2xl text-[#1a1a1a]" id="benefit-2-title" data-slot="benefit-2-title">Breathable Natural Upper Mesh</h3>
+              <p class="text-slate-500 text-xs md:text-sm leading-relaxed" id="benefit-2-desc" data-slot="benefit-2-desc">Constructed from an ultra-breathable single yarn, our seamless knit conforms to your foot like a cozy sock while maintaining continuous ventilating ventilation grids.</p>
+            </div>
+          </div>
+
+          <!-- Benefit Box 3: Traction Grip -->
+          <div class="lg:col-span-4 bg-white border border-slate-200 p-8 rounded-none shadow-none hover:border-[#1a1a1a]/40 transition-all duration-300 space-y-4 flex flex-col justify-between">
+            <div class="h-10 w-10 bg-transparent border border-slate-200 rounded-none flex items-center justify-center text-[#1a1a1a] mb-2">
+              <i data-lucide="navigation-2" class="w-4 h-4"></i>
+            </div>
+            <div class="space-y-4">
+              <h3 class="font-display font-light text-2xl text-[#1a1a1a]" id="benefit-3-title" data-slot="benefit-3-title">Anti-Slip Wet Weather Sole</h3>
+              <p class="text-slate-500 text-xs md:text-sm leading-relaxed" id="benefit-3-desc" data-slot="benefit-3-desc">Engineered tread grooves route water outward aggressively on contact. Safe traction keeps your gait secure over wet cobblestone paths or rain-soaked stairs.</p>
+            </div>
+          </div>
+
+          <!-- Benefit Box 4: Ergonomic arch contours -->
+          <div class="lg:col-span-8 bg-white border border-slate-200 p-8 rounded-none shadow-none hover:border-[#1a1a1a]/40 transition-all duration-300 flex flex-col sm:flex-row gap-6 items-center justify-between">
+            <div class="space-y-4 flex-grow max-w-lg">
+              <div class="h-10 w-10 bg-transparent border border-slate-200 rounded-none flex items-center justify-center text-[#1a1a1a]">
+                <i data-lucide="shield" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-display font-light text-2xl text-[#1a1a1a]" id="benefit-4-title" data-slot="benefit-4-title">Orthopedic Cradle Arch</h3>
+              <p class="text-slate-500 text-xs md:text-sm leading-relaxed" id="benefit-4-desc" data-slot="benefit-4-desc">Developed alongside lead orthopedic biomechanical medical professionals, our stabilizing structure keeps your gait natural, removing lower ankle alignment strain instantly.</p>
+            </div>
+            <div class="hidden sm:block flex-shrink-0 h-32 w-32 border border-slate-200 rounded-none bg-[#fdfcfb] flex items-center justify-center">
+              <i class="w-10 h-10 text-brand-500 stroke-[1]" data-lucide="smile"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- How it Works (Steps) -->
+    <section id="how-it-works" class="py-24 max-w-7xl mx-auto px-6 border-b border-slate-200">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16 flex flex-col items-center">
+        <div class="border-b border-brand-500/30 pb-1 text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase">The Process</div>
+        <h2 class="font-display font-light text-3xl sm:text-4xl tracking-tight text-[#1a1a1a]">Your Simple Path to Walking on Clouds</h2>
+        <p class="text-slate-500 text-sm font-normal italic">Getting customized, premium footwear has never been this effortless. Here is how our try-on policy simplifies everything.</p>
+      </div>
+
+      <!-- Steps Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <!-- Connecting Line in desktop -->
+        <span class="hidden md:block absolute top-12 left-[15%] right-[15%] h-[1px] bg-slate-200 z-0"></span>
+        
+        <!-- Step 1 -->
+        <div class="bg-white border border-slate-200 rounded-none p-8 text-center space-y-4 shadow-none relative z-10 hover:border-[#1a1a1a]/40 transition-all duration-300">
+          <div class="h-8 w-8 bg-[#1a1a1a] text-white font-serif font-light flex items-center justify-center text-sm mx-auto rounded-none">1</div>
+          <h3 class="font-display font-light text-2xl text-[#1a1a1a]" id="step-1-title" data-slot="step-1-title">Select Your Custom Size</h3>
+          <p class="text-slate-500 text-xs leading-relaxed" id="step-1-desc" data-slot="step-1-desc">Pick from our premium gender-neutral earth-tone colors and choose your standard sneaker size. If between sizes, size up.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white border border-slate-200 rounded-none p-8 text-center space-y-4 shadow-none relative z-10 hover:border-[#1a1a1a]/40 transition-all duration-300">
+          <div class="h-8 w-8 bg-[#1a1a1a] text-white font-serif font-light flex items-center justify-center text-sm mx-auto rounded-none">2</div>
+          <h3 class="font-display font-light text-2xl text-[#1a1a1a]" id="step-2-title" data-slot="step-2-title">Wear Test for 30 Full Days</h3>
+          <p class="text-slate-500 text-xs leading-relaxed" id="step-2-desc" data-slot="step-2-desc">Put them to work. Walk, commute, stand for long shifts, or hike. Get them dirt-stained - really put them to the test.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white border border-slate-200 rounded-none p-8 text-center space-y-4 shadow-none relative z-10 hover:border-[#1a1a1a]/40 transition-all duration-300">
+          <div class="h-8 w-8 bg-[#1a1a1a] text-white font-serif font-light flex items-center justify-center text-sm mx-auto rounded-none">3</div>
+          <h3 class="font-display font-light text-2xl text-[#1a1a1a]" id="step-3-title" data-slot="step-3-title">Keep or Get Full Refund</h3>
+          <p class="text-slate-500 text-xs leading-relaxed" id="step-3-desc" data-slot="step-3-desc">If they are not the best sneakers you have owned in your life, send them back. Yes, even if dirty. We recycle them and issue a full refund query.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials section -->
+    <section id="reviews" class="py-24 bg-slate-900 text-[#fdfcfb] relative overflow-hidden border-b border-slate-200">
+      <div class="absolute h-[600px] w-[600px] rounded-full bg-brand-500/5 -top-20 -left-20 blur-3xl pointer-events-none"></div>
+      
+      <div class="max-w-7xl mx-auto px-6 space-y-16 relative z-10">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto space-y-4 flex flex-col items-center">
+          <div class="border-b border-brand-500/30 pb-1 text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase">Unsolicited Reviews</div>
+          <h2 class="font-display font-light text-3xl sm:text-4xl tracking-tight text-[#fdfcfb]">Loved by Everyday Professionals</h2>
+          <p class="text-slate-400 text-sm font-normal italic">Healthcare practitioners, commuters, baristas, designers, and outdoor planners explain why they transitioned into AeroStride.</p>
+        </div>
+
+        <!-- Testimonial Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Review 1 -->
+          <div class="bg-[#1e1e1e] border border-slate-200/10 p-8 rounded-none flex flex-col justify-between hover:border-brand-500/40 transition-all duration-350">
+            <div class="space-y-6">
+              <div class="flex text-brand-500 gap-1 h-4 items-center opacity-85">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-slate-200 text-sm leading-relaxed font-serif italic" id="testimonial-1-quote" data-slot="testimonial-1-quote">"These are the single most comfortable sneakers I've worn in my 12-year nursing career. My feet used to ache like clockwork on 14-hour rotations, but these provide a soft cushion that absorbs concrete foot fatigue."</p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-6 border-t border-slate-200/10 mt-6 md:mt-8">
+              <div class="h-10 w-10 rounded-none bg-brand-500 text-[#1a1a1a] font-bold text-xs flex items-center justify-center">S</div>
+              <div>
+                <span class="block font-bold text-white text-sm" id="testimonial-1-name" data-slot="testimonial-1-name">Sarah Jenkins</span>
+                <span class="block text-slate-400 text-xs" id="testimonial-1-role" data-slot="testimonial-1-role">Registered ER Nurse</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="bg-[#1e1e1e] border border-slate-200/10 p-8 rounded-none flex flex-col justify-between hover:border-brand-500/40 transition-all duration-350">
+            <div class="space-y-6">
+              <div class="flex text-brand-500 gap-1 h-4 items-center opacity-85">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-slate-200 text-sm leading-relaxed font-serif italic" id="testimonial-2-quote" data-slot="testimonial-2-quote">"Outstanding structural weight and flex. Standard trainers are visually cluttered, but these represent a highly minimalist style that feels elegant enough for business casual Friday layouts while feeling responsive for walking."</p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-6 border-t border-slate-200/10 mt-6 md:mt-8">
+              <div class="h-10 w-10 rounded-none bg-brand-500 text-[#1a1a1a] font-bold text-xs flex items-center justify-center">D</div>
+              <div>
+                <span class="block font-bold text-white text-sm" id="testimonial-2-name" data-slot="testimonial-2-name">David Chen</span>
+                <span class="block text-slate-400 text-xs" id="testimonial-2-role" data-slot="testimonial-2-role">Barista & Coffee Roaster</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="bg-[#1e1e1e] border border-slate-200/10 p-8 rounded-none flex flex-col justify-between hover:border-brand-500/40 transition-all duration-350">
+            <div class="space-y-6">
+              <div class="flex text-brand-500 gap-1 h-4 items-center opacity-85">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-slate-200 text-sm leading-relaxed font-serif italic" id="testimonial-3-quote" data-slot="testimonial-3-quote">"The 30-day Wear Trial sounded too good to be true, so I actually returned my first charcoal pair for sand colorway. Their logistics team handled the return with zero friction. That level of service built massive brand loyalty."</p>
+            </div>
+            <div class="flex items-center gap-3.5 pt-6 border-t border-slate-200/10 mt-6 md:mt-8">
+              <div class="h-10 w-10 rounded-none bg-brand-500 text-[#1a1a1a] font-bold text-xs flex items-center justify-center">E</div>
+              <div>
+                <span class="block font-bold text-white text-sm" id="testimonial-3-name" data-slot="testimonial-3-name">Elena Rostova</span>
+                <span class="block text-slate-400 text-xs" id="testimonial-3-role" data-slot="testimonial-3-role">Creative Media Director</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 max-w-7xl mx-auto px-6 border-b border-slate-200">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-16 flex flex-col items-center">
+        <div class="border-b border-brand-500/30 pb-1 text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase">Premium & Direct-To-Consumer</div>
+        <h2 class="font-display font-light text-3xl sm:text-4xl tracking-tight text-[#1a1a1a]">Direct Pricing. No Middleman Fees.</h2>
+        <p class="text-slate-500 text-sm font-normal italic">By cutting retail outlet markups, we deliver luxury orthopedic footwear materials for half the typical cost.</p>
+      </div>
+
+      <!-- Pricing Matrix Card -->
+      <div class="max-w-4xl mx-auto bg-white rounded-none border border-slate-200 shadow-none overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        
+        <!-- Details Column -->
+        <div class="md:col-span-7 p-8 md:p-12 space-y-6">
+          <span class="inline-flex items-center border border-brand-500 text-brand-500 text-[10px] uppercase tracking-widest font-semibold px-3 py-1 rounded-none">Launch Bundle Special</span>
+          <h3 class="font-display font-light text-3xl text-[#1a1a1a]" id="pricing-plan-name" data-slot="pricing-plan-name">The AeroStride Special</h3>
+          <p class="text-slate-500 text-sm leading-relaxed" id="pricing-desc" data-slot="pricing-desc">Your complete zero-gravity footwear set. Each custom box contains premium recycled sugarcane comfort insoles, an organic linen travelers pouch, and protective custom paper trees.</p>
+          
+          <ul class="space-y-3.5 text-slate-600 text-xs md:text-sm font-semibold">
+            <li class="flex items-center gap-3">
+              <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+              Eco-sugarcane SweetFoam base
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+              Ultra-breathable single strand upper mesh
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+              Anatomical arch support counters
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+              30-day trial & lifetime ground replacement insurance
+            </li>
+          </ul>
+        </div>
+
+        <!-- Buy Column -->
+        <div class="md:col-span-5 bg-[#fdfcfb] p-8 md:p-12 border-t md:border-t-0 md:border-l border-slate-200 flex flex-col justify-between text-center md:text-left">
+          <div class="space-y-4">
+            <span class="block text-slate-500 text-[10px] font-bold uppercase tracking-widest">Total Price</span>
+            <div class="flex items-baseline justify-center md:justify-start gap-2">
+              <span class="text-5xl font-display font-light text-[#1a1a1a]" id="pricing-price" data-slot="pricing-price">$120</span>
+              <span class="text-slate-500 text-xs font-bold" id="pricing-period" data-slot="pricing-period">per pair</span>
+            </div>
+            <span class="block text-xs font-medium text-slate-400 line-through">Retail value equivalent: $235.00</span>
+          </div>
+
+          <div class="space-y-4 mt-8 md:mt-0">
+            <button onclick="triggerCheckout()" class="w-full inline-flex items-center justify-center bg-[#1a1a1a] text-white hover:bg-brand-500 transition-colors uppercase tracking-widest text-xs font-bold h-14 px-8 rounded-none border border-[#1a1a1a] focus:outline-none">
+              Claim Launch Deal
+              <i data-lucide="shopping-cart" class="w-4 h-4 ml-2"></i>
+            </button>
+            <div class="flex items-center justify-center gap-2 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
+              <i class="w-3.5 h-3.5 text-brand-500" data-lucide="shield-check"></i>
+              Safe encrypted checkout
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ section -->
+    <section id="faq" class="py-24 bg-[#f3f2f0] border-b border-slate-200">
+      <div class="max-w-4xl mx-auto px-6 space-y-16">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto space-y-4 flex flex-col items-center">
+          <div class="border-b border-brand-500/30 pb-1 text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase">Troubleshooting</div>
+          <h2 class="font-display font-light text-3xl sm:text-4xl tracking-tight text-[#1a1a1a]">Your Questions Answered</h2>
+          <p class="text-slate-500 text-sm font-normal italic">Have queries regarding our materials, sizing system updates, or shipping trials? Find swift clarifications here.</p>
+        </div>
+
+        <!-- FAQ List Accordions -->
+        <div class="space-y-4">
+          
+          <!-- FAQ Item 1 -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden shadow-none hover:border-[#1a1a1a]/40 transition-all duration-300">
+            <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+              <span class="font-display font-light text-lg md:text-xl text-[#1a1a1a]" id="faq-1-q" data-slot="faq-1-q">How does the sizing compare to standard trainer brands?</span>
+              <span class="p-1 rounded-none bg-transparent text-[#1a1a1a] transition-transform duration-300" id="faq-arrow-1">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </span>
+            </button>
+            <div class="hidden px-6 pb-6 text-slate-500 text-xs md:text-sm leading-relaxed" id="faq-ans-1">
+              <p id="faq-1-a" data-slot="faq-1-a">Our shoes run highly true to standard athletic guidelines. If you have particularly wide arches or fall neatly on a half size, order half a size up for appropriate room. Over our trial, 96% of customers found their ideal size matches their standard sports trainer brands.</p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden shadow-none hover:border-[#1a1a1a]/40 transition-all duration-300">
+            <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+              <span class="font-display font-light text-lg md:text-xl text-[#1a1a1a]" id="faq-2-q" data-slot="faq-2-q">Are AeroStride sneakers machine-washable?</span>
+              <span class="p-1 rounded-none bg-transparent text-[#1a1a1a] transition-transform duration-300" id="faq-arrow-2">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </span>
+            </button>
+            <div class="hidden px-6 pb-6 text-slate-500 text-xs md:text-sm leading-relaxed" id="faq-ans-2">
+              <p id="faq-2-a" data-slot="faq-2-a">Absolutely. Slide our sugarcane comfort insoles out, pack your sneakers into any standard mesh wash bag, set your cycle to slow delicates with cold water, and air-dry. Do not machine-dry under warm temperature, as it softens our eco-foams.</p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden shadow-none hover:border-[#1a1a1a]/40 transition-all duration-300">
+            <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+              <span class="font-display font-light text-lg md:text-xl text-[#1a1a1a]" id="faq-3-q" data-slot="faq-3-q">Does the 30-Day wear test really cover used shoes?</span>
+              <span class="p-1 rounded-none bg-transparent text-[#1a1a1a] transition-transform duration-300" id="faq-arrow-3">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </span>
+            </button>
+            <div class="hidden px-6 pb-6 text-slate-500 text-xs md:text-sm leading-relaxed" id="faq-ans-3">
+              <p id="faq-3-a" data-slot="faq-3-a">Yes. We encourage you to fully wear test them on concrete commutes, rainstorms, and trail paths. If they do not redefine what comfortable footwear is to you, send them back for a full refund. We sanitize returned pairs and donate them to community shelters.</p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden shadow-none hover:border-[#1a1a1a]/40 transition-all duration-300">
+            <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+              <span class="font-display font-light text-lg md:text-xl text-[#1a1a1a]" id="faq-4-q" data-slot="faq-4-q">What materials are harvested for manufacturing?</span>
+              <span class="p-1 rounded-none bg-transparent text-[#1a1a1a] transition-transform duration-300" id="faq-arrow-4">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </span>
+            </button>
+            <div class="hidden px-6 pb-6 text-slate-500 text-xs md:text-sm leading-relaxed" id="faq-ans-4">
+              <p id="faq-4-a" data-slot="faq-4-a">Each sneaker keeps 12 plastic ocean water canisters from landfills. Our soft SweetFoam midsole is processed completely out of sustainably managed sugarcane plants, using entirely green power extraction to minimize carbon releases.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section (Immersive, rich banner) -->
+    <section class="max-w-7xl mx-auto px-6 py-24">
+      <div class="relative bg-slate-900 text-white rounded-none p-8 md:p-16 text-center space-y-8 shadow-none overflow-hidden border border-slate-800">
+        
+        <!-- Abstract vector grid layout grid paper background -->
+        <div class="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+
+        <div class="max-w-2xl mx-auto space-y-6 relative z-10 flex flex-col items-center">
+          <div class="inline-flex gap-2 bg-[#2c2c2c] border border-slate-700/60 text-brand-500 font-bold px-3.5 py-1 rounded-none text-[9px] tracking-widest uppercase">
+            <i class="w-3.5 h-3.5" data-lucide="hourglass"></i>
+            Launch Deal expires soon
+          </div>
+          <h2 class="font-display font-light text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight text-white" id="final-cta-headline" data-slot="final-cta-headline">Step Into Your Next Generation of Walking</h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-lg italic opacity-95" id="final-cta-sub" data-slot="final-cta-sub">Claim your risk-free launch pair today with complete ground shipping and our signature 30-day wear trial guarantee. Your posture and alignment will say thank you.</p>
+          
+          <div class="pt-4 w-full flex flex-col items-center gap-4">
+            <a href="#pricing" id="final-cta-button-link" class="inline-flex w-full sm:w-auto items-center justify-center bg-brand-500 text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white border border-brand-500 text-xs font-bold uppercase tracking-widest h-14 px-10 rounded-none transition-all duration-300">
+              <span id="final-cta-button" data-slot="final-cta-button">Claim Your AeroStride — $120</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+            </a>
+            
+            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest flex items-center gap-1.5 justify-center">
+              <i class="w-4 h-4 text-brand-500" data-lucide="truck"></i>
+              In Stock: Dispatches tomorrow with tracking
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple, Elegant Footer -->
+    <footer class="bg-[#fdfcfb] border-t border-slate-200 py-12 text-slate-500 text-xs">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <div class="h-6 w-6 rounded-none bg-brand-500 flex items-center justify-center text-[#1a1a1a]">
+            <i data-lucide="footprints" class="w-3.5 h-3.5"></i>
+          </div>
+          <span class="font-display font-bold text-[#1a1a1a] tracking-widest uppercase">AERO</span>
+        </div>
+
+        <p class="text-center md:text-left text-[10px] uppercase tracking-wider font-semibold text-slate-400">
+          &copy; 2026 Aero Footwear Co. Bio-engineered Direct Consumer Goods. All rights reserved. Registered patent templates and medical diagnostics are property of registered affiliates.
+        </p>
+
+        <div class="flex gap-6 font-bold uppercase tracking-widest text-slate-700 text-[10px]">
+          <a href="#" class="hover:text-brand-500 transition-colors">Privacy</a>
+          <a href="#" class="hover:text-brand-500 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive JS Functionalities -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Mobile Menu functionality
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          menuIcon.setAttribute('data-lucide', 'x');
+        } else {
+          mobileMenu.classList.add('hidden');
+          menuIcon.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+      });
+
+      // Close mobile menu on clicking any navigation options
+      const links = document.querySelectorAll('.callback-link');
+      links.forEach(l => {
+        l.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIcon.setAttribute('data-lucide', 'menu');
+          lucide.createIcons();
+        });
+      });
+
+      // Gallery Colorways switchers
+      function selectColorway(colorKey, imgSrc, badgeLabel) {
+        // Update large main image source with nice animation toggle
+        const imgEl = document.getElementById('gallery-main-img');
+        const badgeEl = document.getElementById('color-badge');
+        
+        imgEl.style.opacity = '0';
+        setTimeout(() => {
+          imgEl.src = imgSrc;
+          imgEl.style.opacity = '1';
+        }, 150);
+
+        badgeEl.textContent = badgeLabel;
+
+        // Reset all buttons border highlights
+        const buttons = document.querySelectorAll('#colorways-container button');
+        buttons.forEach(btn => {
+          btn.classList.remove('border-brand-500', 'bg-brand-50/40');
+          btn.classList.add('border-slate-200', 'bg-white');
+          // Hide check icon inside it
+          const checkIcon = btn.querySelector('[data-lucide="check"]');
+          if (checkIcon) checkIcon.classList.add('hidden');
+        });
+
+        // Add border highlight to active clicked button
+        const activeBtn = document.getElementById(`btn-${colorKey}`);
+        if (activeBtn) {
+          activeBtn.classList.remove('border-slate-200', 'bg-white');
+          activeBtn.classList.add('border-brand-500', 'bg-brand-50/40');
+          const checkIcon = activeBtn.querySelector('[data-lucide="check"]');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+        }
+      }
+
+      // FAQ accordion toggles
+      function toggleFaq(index) {
+        const answer = document.getElementById(`faq-ans-${index}`);
+        const arrow = document.getElementById(`faq-arrow-${index}`);
+        const isHidden = answer.classList.contains('hidden');
+
+        // Close all others first optionally to make it neat
+        for (let i = 1; i <= 4; i++) {
+          const ans = document.getElementById(`faq-ans-${i}`);
+          const arr = document.getElementById(`faq-arrow-${i}`);
+          if (ans && ans !== answer) {
+            ans.classList.add('hidden');
+            arr.classList.remove('rotate-180');
+          }
+        }
+
+        if (isHidden) {
+          answer.classList.remove('hidden');
+          arrow.classList.add('rotate-180');
+        } else {
+          answer.classList.add('hidden');
+          arrow.classList.remove('rotate-180');
+        }
+      }
+
+      // Quick checkout simulation alert modal that looks gorgeous
+      function triggerCheckout() {
+        // Create dynamic polished modal inside document body
+        const overlay = document.createElement('div');
+        overlay.id = 'checkout-modal-overlay';
+        overlay.className = 'fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all duration-300';
+        
+        overlay.innerHTML = `
+          <div class="bg-white rounded-2xl max-w-md w-full p-8 border border-white/25 shadow-2xl relative animate-in fade-in zoom-in-95 duration-250 flex flex-col items-center text-center space-y-6">
+            <div class="h-16 w-16 bg-brand-50 rounded-full flex items-center justify-center text-brand-600 animate-bounce">
+              <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+            </div>
+            
+            <div class="space-y-2">
+              <h4 class="font-display font-extrabold text-2xl text-slate-900">Success! Initiating Checkout</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">Secure payment routes are connecting and updating your direct-to-consumer inventory basket options.</p>
+            </div>
+
+            <!-- Total display block -->
+            <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 w-full flex items-center justify-between">
+              <div class="text-left">
+                <span class="block font-bold text-slate-800 text-sm">AeroStride Mint Pack</span>
+                <span class="block text-[10px] text-slate-400 font-semibold uppercase">Quantity: 1 pair</span>
+              </div>
+              <span class="font-display font-black text-xl text-slate-900">$120.00</span>
+            </div>
+
+            <button onclick="closeCheckoutModal()" class="w-full inline-flex items-center justify-center bg-slate-900 text-white font-bold h-12 px-6 rounded-xl transition-all hover:bg-brand-600">
+              Continue to Secure Gateway
+            </button>
+          </div>
+        `;
+
+        document.body.appendChild(overlay);
+        lucide.createIcons();
+      }
+
+      function closeCheckoutModal() {
+        const el = document.getElementById('checkout-modal-overlay');
+        if (el) el.remove();
+      }
+    </script>
+  </body>
+</html>
